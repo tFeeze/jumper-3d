@@ -8,8 +8,8 @@ cle:['Clés d’extraction','Deux outils plats à glisser dans les trous de la f
 isa:['Prise A : le courant','Huit places : permanent, contact, éclairage, masse.','La norme donne le rôle de chaque place. Je n’ai pas la preuve que la tienne n’a pas été modifiée.',2,'iso'],
 isb:['Prise B : les haut-parleurs','Huit places : quatre haut-parleurs, deux fils chacun.','Les fils « moins » ne doivent jamais être reliés ensemble.',2,'iso'],
 bg:['Boîte à fusibles de la cabine','Elle est dans la boîte à gants. Le fusible utile est le n° 11, 15 A.','Une table du Ducato 230 met la radio, l’allume-cigare et le plafonnier sur ce fusible. Ton étiquette ne cite pas la radio : à vérifier.',4,'ph2 toi fd2'],
-hpg:['Haut-parleur gauche','Un carton qui bouge et pousse l’air.','Ovale, derrière la grille du bas, d’après des propriétaires. Ta grille est bien là. Le haut-parleur, lui, ne se voit pas : regarde à la lampe.',2,'ph2 rov rmo rb6'],
-hpd:['Haut-parleur droit','Le jumeau du gauche.','Pas plus de deux haut-parleurs d’origine dans les récits trouvés. Le tien a pu être modifié.',2,'rov rb6'],
+hpg:['Haut-parleur gauche','Un carton qui bouge et pousse l’air.','Ovale, derrière la grille du bas, d’après des propriétaires. Tu m’as dit que tes haut-parleurs sont là. Leur taille et leur état restent à vérifier.',2,'toi ph2 rov rmo rb6'],
+hpd:['Haut-parleur droit','Le jumeau du gauche.','Pas plus de deux haut-parleurs d’origine dans les récits trouvés. Le tien a pu être modifié.',2,'toi rov rb6'],
 gri:['Grilles','Elles protègent l’emplacement des haut-parleurs.','Une de chaque côté, en bas de la planche. Présentes sur tes photos.',4,'ph2 rb6'],
 das:['Planche de bord','Le grand meuble en plastique.','Redessinée d’après tes photos, sans mesure.',4,'ph2'],
 fhp:['Fils des haut-parleurs','Deux fils par haut-parleur.','Couleurs d’origine non trouvées. Repère-les avant de couper.',1,''],
@@ -89,10 +89,10 @@ build({T,v3,add,raw,B,RL,flow,lamp,PI,mix,F:f}){const[x,y,z]=RD;
  for(const s of[1,-1]){add('cag','','steel',B.box(18.5,.12,14,x,y+s*2.72,z-.6,.03));add('cag','','steel',B.box(.12,5.5,14,x+s*9.2,y,z-.6,.03));add('cag','','steel',B.box(19.6,.5,.2,x,y+s*2.9,z-7.6,.05));add('cle','','steel',B.box(.16,3.4,9,x+s*8.9,y,z-13,.04));add('cle','','steel',B.ring(1.7,.22,'x',x+s*8.9,y,z-18.6))}
  // fiches et fils
  for(const[p,o,m]of[['isa',-1.35,'dark'],['isb',0,'cer']]){add(p,'',m,B.box(2.8,1.05,2.2,X,y+o,z+9.5,.15));for(let n=1;n<=8;n++){if(p=='isa'&&n<4)continue;const q=[X+(Math.ceil(n/2)-2.5)*.6,y+o+(n%2?.25:-.25),z+10.4];add(p,'',p=='isa'?({4:'red',5:'bleu',6:'amb',7:'amb',8:'dark'})[n]:['cer','bleu','ok','amb'][Math.ceil(n/2)-1],B.tube([q,[q[0],q[1]-.2,q[2]+1.6],[X-1+n*.12,y+o-2.4,z+12.6]],.12,12))}}
- const A0=[X-.5,y-3.8,z+12.6],B0=[X-.5,y-2.4,z+12.6],BG=[-52,99,77],fa=[BG,[-44,92,86],[-24,86,90],A0];add('fal','','red',B.tube(fa,.4,50));add('fal','','dark',B.tube([A0,[0,84,86],[6,80,90]],.35,20));add('fal','','brass',B.cyl(1.1,.4,'z',6,80,90));
+ const A0=[X-.5,y-3.8,z+12.6],B0=[X-.5,y-2.4,z+12.6],BG=[-52,99,74.6],fa=[BG,[-44,92,86],[-24,86,90],A0];add('fal','','red',B.tube(fa,.4,50));add('fal','','dark',B.tube([A0,[0,84,86],[6,80,90]],.35,20));add('fal','','brass',B.cyl(1.1,.4,'z',6,80,90));
  const fg=[B0,[10,92,84],[44,96,80],[71,96,74]],fd=[B0,[-26,90,85],[-48,94,80],[-71,96,74]];for(const q of[fg,fd]){add('fhp','','ok',B.tube(q,.32,50));add('fhp','','dark',B.tube(q.map(a=>[a[0],a[1]-.7,a[2]]),.32,50))}
  // pédales, pour situer le câble
- [[54,96],[36,96],[25,92]].forEach(([x,y],i)=>{add('ped','','steel',B.tube([[x,y,90],[x,y-12,88],[x,67,80]],.9,16));add('ped','','rub',i==2?B.box(5,13,1.4,x,65,79,.6):B.box(8,6,1.6,x,66,78.6,.6))});add('ped','','pnt',B.box(38,10,3,42,97,94,1));
+ [[54,96],[36,96],[26.4,95]].forEach(([x,y],i)=>{add('ped','','steel',B.tube([[x,y,90],[x,y-12,88],[x,67,80]],.9,16));add('ped','','rub',i==2?B.box(5,13,1.4,x,65,79,.6):B.box(8,6,1.6,x,66,78.6,.6))});add('ped','','bolt',B.cyl(1,34,'x',42,95,90));add('ped','','pnt',B.box(38,10,3,42,97,94,1));
  // fusibles : aucune case radio sur l'étiquette, le 11 est le suspect
  CAB.fus(add,B,'bg',[11]);CAB.gant(add,B,'bg');CAB.couv(add,B,'bg');CAB.etiq(raw,T,'bg');
  // haut-parleurs ovales : 14 × 9 cm, face vers -z puis basculés vers les pieds

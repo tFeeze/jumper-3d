@@ -1,6 +1,7 @@
 // Toutes les sources de la page. Clé : [adresse, nom affiché]. « témoignage » = avis de propriétaire, à prendre comme tel.
 {const T='https://www.trafic-amenage.com/forum/',A='https://autogidas.lt/en/auto-katalogas/citroen/jumper/';
 window.SRC={
+wik:['https://commons.wikimedia.org/wiki/Category:Citro%C3%ABn_Jumper_(1994)','Wikimedia Commons, photos de Jumper de la même génération'],
 id:[T+'viewtopic.php?t=4508','Trafic-Aménagé, tableau des moteurs Jumper et Boxer'],
 kmt:['https://www.k-m-t-wohnmobiltreff.de/Database/Motoren/Boxer%20und%20Jumper%20Motoren.pdf','KMT, moteurs Boxer et Jumper (PDF)'],
 wit:['https://it.wikipedia.org/wiki/PSA_DJ_e_DK','Wikipédia italien, moteurs PSA DJ'],

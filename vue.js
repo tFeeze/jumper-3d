@@ -28,8 +28,8 @@ box0.prepend(cv);$('wait').remove();
 const v3=(x,y,z)=>new T.Vector3(x,y,z),sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,4,4200);
 const RL=REEL(T,ren,sc,{L:330,c:[0,80,-40],d:D.sun||[.4,.86,.45],ry:.76,nf:.8,lin:1,sol:0});let rl=true;
 const oc=new T.OrbitControls(cam,cv);oc.minDistance=18;oc.maxDistance=2200;oc.screenSpacePanning=true;oc.enableZoom=matchMedia('(pointer:coarse)').matches;
-const fly=REEL.fly(T,cam,oc),G=new T.Group();sc.add(G);const mats={},H={},parts=[],Q={},FL={},LP={},RAW=[];
-function mat(p,k){const id=p+':'+k;if(mats[id])return mats[id];const m=mats[id]=new T.MeshStandardMaterial({color:new T.Color(D.COL[p]||0xb9aea4).convertSRGBToLinear(),metalness:.15,roughness:.5,side:T.DoubleSide});RL.dress(m,k,p);return m}
+VUE.cam[D.id]=[oc,cam];const fly=REEL.fly(T,cam,oc),G=new T.Group();sc.add(G);const mats={},H={},parts=[],Q={},FL={},LP={},RAW=[];
+function mat(p,k){const id=p+':'+k;if(mats[id])return mats[id];const m=mats[id]=new T[k=='car'?'MeshPhysicalMaterial':'MeshStandardMaterial']({color:new T.Color(D.COL[p]||0xb9aea4).convertSRGBToLinear(),metalness:.15,roughness:.5,side:T.DoubleSide});if(k=='car')m.clearcoatRoughness=.07;RL.dress(m,k,p);return m}
 function hold(p,k='',a=[0,0,0]){const id=p+'/'+k;if(H[id])return H[id].userData.i;const g=new T.Group(),i=new T.Group();i.position.set(...a);g.add(i);const q=k.split('@');g.userData={p,k:q[0],v:q[1],i,a};G.add(g);H[id]=g;return i}
 // p = pièce, k = repère mobile (« @me », « @lucas »… : une seule version du véhicule), m = matière, a = pivot
 // les formes sont données en coordonnées du véhicule : on les ramène au pivot
@@ -54,7 +54,7 @@ const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=64;cons
 function lamp(id,pos,c,s){const e=new T.Sprite(new T.SpriteMaterial({map:gt,color:c,blending:T.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false}));e.position.set(...pos);e.scale.set(s,s,1);e.visible=false;e.renderOrder=7;G.add(e);LP[id]=e}
 // carrosserie en transparence : contours seulement
 const GH=new T.Group();sc.add(GH);const ghm=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{c:{value:new T.Color(0xdfeef2)}},vertexShader:'varying vec3 n,p;void main(){n=normalMatrix*normal;vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}',fragmentShader:'uniform vec3 c;varying vec3 n,p;void main(){float f=1.-abs(dot(normalize(n),normalize(p)));gl_FragColor=vec4(c,.022+.30*pow(f,2.6));}'});
-function ghost(F){const L=F.peau(B).filter(a=>!/tin|dark/.test(a[2])||a[0]=='ret').map(a=>a[3]);for(const s of[1,-1])for(const z of[F.ZF,F.ZR])L.push(RL.wheel(9.8,4.6,s).tyre.translate(s*F.WX,F.WR,z));const e=new T.Mesh(RL.merge(L),ghm);e.renderOrder=3;GH.add(e)}
+function ghost(F){const L=F.peau(B,3).filter(a=>!/tin|dark|joi|pch/.test(a[2])||/ret|pc[ar]/.test(a[0])).map(a=>a[3]);for(const s of[1,-1])for(const z of[F.ZF,F.ZR])L.push(RL.wheel(9.8,4.6,s).tyre.translate(s*F.WX,F.WR,z));const e=new T.Mesh(RL.merge(L),ghm);e.renderOrder=3;GH.add(e)}
 // moteur et boîte simplifiés, en place : E = axe du vilebrequin au milieu du bloc
 const E=[-16,52,138],e=(x,y,z)=>[E[0]+x,E[1]+y,E[2]+z];
 function engine(p='eng'){const b=(m,a,b2,c,x,y,z,r)=>add(p,'',m,B.box(a,b2,c,...e(x,y,z),r));b('iron',43,30,17,0,9.6,0,1.2);for(const x of[-20,-10,0,10,20])b('iron',1.2,16,1.4,x,14,8.8,.3);b('sump',40,11,22,0,-11,1,2);b('alu',43.4,12.5,18,0,31,0,1);b('cover',40,6.5,12,0,40.4,0,2);for(const z of[-3,0,3])b('cover',34,1,.8,0,43.9,z,.3);add(p,'','plast',B.cyl(3,1.8,'y',...e(-12,45,0)));b('plast',2.4,40,17,-23,20,1,.8);
@@ -68,9 +68,11 @@ const AN={},FLs=new Set();
 const bb=new T.Box3();function anchor(p){const k=p+VAN.boite+VAN.pompe+VAN.cata;if(AN[k])return AN[k];if(D.AN&&D.AN[p])return v3(...V0(D.AN[p]));bb.makeEmpty();G.updateMatrixWorld(true);const f=new T.Box3();for(const id in H){const u=H[id].userData;if(u.p!=p||u.v&&!VAN.is(u.v))continue;const o=H[id].position.clone();f.setFromObject(H[id]);f.translate(o.negate());bb.union(f)}const c=v3(0,0,0);bb.getCenter(c);c.y=mix(c.y,bb.max.y,.7);return AN[k]=c}
 const off=p=>{const i=SO[p],f=(D.F||{})[p]||[0,25,0],b=D.on&&D.on[p];if(W[st.view].ecl){const o=v3(...f).multiplyScalar(REEL.st(st.amt,D.EO,p));return b?o.add(off(b)):o}if(st.view!='dem'||!i)return v3(0,0,0);const o=v3(...f).multiplyScalar(REEL.st(pr[i],S[i][1],p));return b?o.add(off(b)):o};
 const gone=p=>st.view=='dem'&&SO[p]&&SO[p]<st.dk&&pr[SO[p]]>=1;
-function vis0(){const w=W[st.view];for(const id in H){const{p,k,v}=H[id].userData;H[id].visible=(!w.p||w.p.includes(p))&&!(w.not||[]).includes(p)&&(!v||VAN.is(v))&&!gone(p)&&(!D.see||D.see(st,p,k))}}
+// un fil (« w:bat+bm ») ne se montre que si les pièces à ses deux bouts sont là
+const fil=(k,w)=>!k.startsWith('w:')||k.slice(2).split('+').every(e=>(!w.p||w.p.includes(e))&&!(w.not||[]).includes(e)&&!gone(e));
+function vis0(){const w=W[st.view];for(const id in H){const{p,k,v}=H[id].userData;H[id].visible=fil(k,w)&&(!w.p||w.p.includes(p))&&!(w.not||[]).includes(p)&&(!v||VAN.is(v))&&!gone(p)&&(!D.see||D.see(st,p,k))}}
 function hi(){if(Y)for(const k in Y.mats){const u=Y.mats[k].userData;Y.mats[k].emissive.setHex(Y.pc&&u.p==Y.pc.p&&u.y==Y.pc.y?0x3a1c04:0)}const l=L(),q=l&&l[st.li],on=q&&!W[st.view].nh&&q.p||[];for(const k in mats){const p=mats[k].userData.p;mats[k].emissive.setHex(p=='clu'?0:on.includes(p)?0x4a1a04:p==st.sel&&st.view!='tout'&&!(st.view=='dem'&&!st.dk)?0x030507:0)}}
-const sees=(w,m)=>{const s=V0(w.see||{}),q=s[m.userData.p]??s['*'];return m.userData.k=='glass'?Math.min(q??1,.45):q};
+const sees=(w,m)=>{const s=V0(w.see||{}),q=s[m.userData.p]??s['*'];return m.userData.k=='glass'?Math.min(q??1,.45):m.userData.k=='verre'?Math.min(q??1,.2):q};
 function show(){const w=W[st.view];vis0();RL.look(mats,rl);for(const k in mats){const m=mats[k],s=sees(w,m);m.transparent=s!=null;m.opacity=s==null?1:s;m.depthWrite=s==null;if(s!=null){m.metalness=Math.min(m.metalness,.2)}m.needsUpdate=true}
  GH.visible=!!w.g||!!w.sys;if(Y){const o=!!w.sys;Y.G.visible=o;if(o&&!Y.ok){Y.ok=1;Y.load()}if(o){RL.look(Y.mats,false);for(const k in Y.mats){const m=Y.mats[k],q=m.userData.o;m.transparent=q!=null;m.opacity=q??1;m.depthWrite=q==null}}}const wc=V0(w.cam),f=w.f||[wc[0],wc[2]*.42];RL.focus(...f);G.traverse(o=>{if(o.isMesh&&!FLs.has(o)){o.castShadow=!o.material.transparent;o.receiveShadow=!o.material.transparent}});hi()}
 let LB=[];function labels(){const w=W[st.view];if(w.sys){$('lbs').innerHTML=Y.ids.filter(k=>Y.on[k]&&Y.S[k]).map(k=>`<button class="lb${k==Y.sel?' on':''}" data-y="${k}"><span>${SYS[k].n}</span></button>`).join('')+'<div class="lb" data-av><span>Avant du fourgon</span></div>';LB=[...$('lbs').children].map(e=>({e,y:e.dataset.y,w:e.offsetWidth}));return}const l=L(),q=l&&l[st.li];let ids=(st.view=='dem'&&st.dk?S[st.dk][1]:[...new Set([st.sel,...(q&&q.p||[]),...(w.l||[])])]).filter(p=>P[p]&&Object.values(H).some(h=>h.userData.p==p&&h.visible));ids=ids.slice(0,box0.clientWidth<600?5:9);
@@ -111,4 +113,4 @@ new ResizeObserver(()=>requestAnimationFrame(size)).observe(box0);opts();make();
 // la vue 3D ne se construit qu'à la première ouverture de l'onglet
 let ok=0;const ro=new ResizeObserver(()=>{if(ok||!$('stage').clientWidth)return;const f=()=>{if(ok)return;if(window.THREE&&THREE.OrbitControls&&window.REEL){ok=1;ro.disconnect();init()}else $('wait').textContent='La vue 3D n’a pas pu se charger. Les textes restent lisibles.'};document.readyState=='complete'?f():addEventListener('load',f)});ro.observe($('stage'));
 VUE.snap[D.id]=()=>{if(!ok){ok=1;ro.disconnect();init()}return bake&&{parts:bake,has:p=>!!P[p],name:p=>V0(P[p][0]),info:inf}}};
-VUE.snap={};
+VUE.snap={};VUE.cam={};

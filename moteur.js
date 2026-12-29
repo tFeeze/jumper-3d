@@ -154,7 +154,7 @@ build({T,v3,add,raw,B,RL,flow,lamp,e,PI,mix}){
  const pg=(p,k,x,y,z,ax,d)=>{A('pig',k,'red',C(.48,9,x,y,z,ax));A('pig',k,'red',C(1.3,1,x+(ax=='x'?d*4.6:0),y,z+(ax=='z'?d*4.6:0),ax))};pg('fly','pv',22,9.4,-8.4,'x',-1);pg('cam','pg',-28,CY+3.6,2.2,'x',-1);pg('pmp','pg',-28,17.6,zt+2.2,'x',-1);
  // air
  A('adm','','alu',B.tube([[-15,TOP+6.4,13],[0,TOP+7,13.6],[15,TOP+6.4,13]],2.5,30));A('adm','','alu',B.tube([[-6,TOP+7.4,14],[-6,TOP+14,16],[-6,TOP+22,14]],3,16));{const BA=window.BAIE;BA.cache(add,B,'cai');BA.filtre(add,B,'faa');BA.gaine(add,B,'gai')}
- A('ech','','exh',B.tube([[-15,TOP+6,-11],[-8,TOP+4.6,-13],[0,TOP+3,-14],[8,TOP+4.6,-13],[15,TOP+6,-11]],2.2,40));A('ech','','exh',B.tube([[0,TOP+3,-14],[1,TOP-3,-16],[2,TOP-10,-17]],2.6,20));
+ A('ech','','exh',B.tube([[-15,TOP+6,-11],[-8,TOP+4.6,-13],[0,TOP+3,-14],[8,TOP+4.6,-13],[15,TOP+6,-11]],2.2,40));A('ech','','exh',B.tube([[0,TOP+3,-14],[1,TOP-3,-16],[2,TOP-10,-17]],2.6,20));A('ech','','exh',C(4.4,1,2,TOP-10.2,-17,'y'));
  // couvre-culasse
  A('cov','','cover',RL.loft([[37.6,21,-9,9],[41.8,21,-9,9],[42,20,-8,8],[43.6,19.6,-7.6,7.6],[45,17.6,-5.6,5.6]].map(([y,hx,a,b])=>RL.rr(y,hx,a,b,2.4))));A('cov','','plast',C(3.1,2,-13,45.8,0,'y'));for(const z of[-3,0,3])A('cov','','cover',bx(20,.8,.9,6,45,z,.3));for(const x of[-17,0,17])for(const z of[-8.2,8.2])A('cov','','bolt',B.bolt(x,42,z,'y',.6));
  // circulation : air, huile, eau

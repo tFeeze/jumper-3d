@@ -1,6 +1,6 @@
 // Allume-cigare : place d'après les photos, fusible 11 d'après l'étiquette et une table du Ducato 230 ; intérieur dessiné d'après le principe général.
 {
-const C=[-22,87,64],BG=[-52,99,77],LP0=[0,0,33];
+const C=[-22,87,64],BG=[-52,99,74.6],LP0=[0,0,33];
 const P={
 dou:['Douille','Le tube en métal. C’est le côté « moins ».','Sur ta photo, elle est à droite sous le trou de la radio, et vide. Le diamètre courant est de 21 mm : mesure la tienne avant d’acheter.',4,'ph2'],
 cen:['Contact du fond','La petite pastille au centre. C’est le côté « plus ».','Souvent sale, brûlée ou enfoncée. Ne la touche jamais avec un outil tant que le fusible est en place.',1,'vro'],

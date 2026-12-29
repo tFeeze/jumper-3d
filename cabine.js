@@ -65,5 +65,5 @@ corps(add,B,T,p){const mix=(a,b,t)=>a+(b-a)*t,cu=new T.CatmullRomCurve3([[128,10
 LP:[12,95,72],
 levier(add,B,T){const lp=this.LP;for(let i=0;i<7;i++){const w=12-i*1.35;add('lev','','rub',B.box(w,w*.92,1.5,0,0,0,.6).rotateX(-.55).translate(12,95.4+i*1.25,64.6-i*1.7))}add('lev','','plast',B.box(16,22,7,12,94,69,2));add('lev','le','steel',B.tube([lp,[12,103,56],[12,109,50]],.9,16),lp);add('lev','le','rub',B.tube([[12,104,54],[12,109,49.6]],1.9,10),lp);add('lev','le','leat',new T.SphereGeometry(3.4,28,18).scale(1,1.1,1.15).translate(12,112,48),lp);add('lev','le','cer',B.box(2.6,.1,1.8,12,115.8,48.2,.02),lp)},
 // arbre de direction jusqu'au plancher, soufflet et plaque
-arbre(add,B,p){add(p,'','dark',B.tube([[42.4,104,60],[45,62,86]],1.4,10));add(p,'','rub',B.lat([[1.5,3],[2.2,2.4],[4.6,.6],[5,0],[1.5,0]],'y',0,0,0).rotateX(-.75).translate(45,66.6,83.8));add(p,'','rub',B.box(21,.9,15,0,0,0,.4).rotateX(-.68).translate(45,65.4,83))}};
+arbre(add,B,p){add(p,'','dark',B.tube([[42.4,104,60],[45.4,58.6,88.2]],1.4,10));add(p,'','rub',B.lat([[1.5,3],[2.2,2.4],[4.6,.6],[5,0],[1.5,0]],'y',0,0,0).rotateX(-.75).translate(45,66.6,83.8));add(p,'','rub',B.box(21,.9,15,0,0,0,.4).rotateX(-.68).translate(45,65.4,83))}};
 }

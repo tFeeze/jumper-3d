@@ -69,10 +69,10 @@ build({T,v3,add,raw,B,RL,flow,lamp,engine,PI,F:f}){engine('eng');const[x,y,z]=RS
  // masse
  const ms=[91,60,160];add('mas','','brass',B.cyl(1.3,.4,'x',...ms));add('mas','','bolt',B.bolt(ms[0]+.3,ms[1],ms[2],'x',.6,1));add('mas','','dark',B.tube([[x+1.2,43.6+dY,z-3],[86,48,158],[90,53,160],ms],.36,30));
  // tuyaux, clapet, T, gicleurs
- const h0=[[x-6,58.2+dY,z],[70,62,z],[68,76,142],[67,96,133],[62,109,130]],h1=[[62,109,130],[55,114,129.6],[40,117,129.6],T0];add('tuy','','rub',B.tube(h0,.62,60));add('tuy','','ebl',B.tube(h1,.5,60));
+ const h0=[[x-6,58.2+dY,z],[70,62,z],[68,76,142],[67,96,133],[62,109,130]],h1=[[62,109,130],[55,114,129.6],[40,117,129.6],T0];add('tuy','w:pom+cla','rub',B.tube(h0,.62,60));add('tuy','w:cla+tee','ebl',B.tube(h1,.5,60));
  const cd=v3(-6,8,-1).normalize(),cg=RL.lat([[0,-2.6],[.55,-2.6],[.6,-1.2],[1.2,-1],[1.2,1],[.6,1.2],[.55,2.6],[0,2.6]],30);RL.mv(cg,62,109,130,[cd.x,cd.y,cd.z]);add('cla','','cer',cg);
  add('tee','','plast',B.cyl(.75,4.4,'x',...T0));add('tee','','plast',B.cyl(.75,2.4,'z',T0[0],T0[1],T0[2]+1));
- const hd=GX.map(g=>[T0,[20+(g-20)*.4,118,130.6],[20+(g-20)*.85,118,130.6],[g,119.6,130]]);hd.forEach(q=>add('tuy','','ebl',B.tube(q,.45,30)));
+ const hd=GX.map(g=>[T0,[20+(g-20)*.4,118,130.6],[20+(g-20)*.85,118,130.6],[g,119.6,130]]);hd.forEach(q=>add('tuy','w:tee+gic','ebl',B.tube(q,.45,30)));
  GX.forEach((g,i)=>{const yy=f.hood(130)+1.4;add('gic','','plast',B.box(3,1.3,3.6,g,yy+.4,130,.5));add('gic','','plast',B.cyl(.6,3.4,'y',g,yy-1.6,130));for(const s of[1,-1])add('gic','','brass',new T.SphereGeometry(.42,16,12).translate(g+s*.7,yy+.8,128.6));
   [-12,6].forEach((d,j)=>{const X=g+d,Y=154+j*8,Z=126-(Y-122)/74*64+9;flow('j'+i+j,[[g+(j?.7:-.7),yy+.9,128.4],[g+d*.5,(yy+Y)/2+7,121],[X,Y,Z]],.42,0x9fdcff,0xd8f2ff,3.4)})});
  // levier, volant, boîtes à fusibles
@@ -80,13 +80,13 @@ build({T,v3,add,raw,B,RL,flow,lamp,engine,PI,F:f}){engine('eng');const[x,y,z]=RS
  const cp=[38,106,59.4];add('com','lv','plast',B.tube([cp,[27,108,59],[19,110.4,57.2]],.95,20),cp);add('com','lv','plast',B.cyl(1.5,3.4,'x',19.6,110.2,57.3),cp);add('com','lv','cer',B.box(4,.3,.5,24,109.8,57.4,.1),cp);
  const Fz=(p,o,nx,ny,tl,hi)=>{const q=(m,h)=>add(p,'',m,h.rotateX(tl).translate(...o));q('plast',B.box(nx*2.6+3,2.4,ny*3.4+3,0,-1.4,0,.8));for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const h=i==hi&&j==0;q(h?'amb':['cer','ok','bleu','cer'][(i*3+j)%4],B.box(1.5,h?3.4:1.7,2.5,(i-(nx-1)/2)*2.6,h?1.4:.5,(j-(ny-1)/2)*3.4,.2))}};window.CAB.fus(add,B,'bg',[3]);window.CAB.gant(add,B,'bg');window.CAB.couv(add,B,'bg');window.CAB.etiq(raw,T,'bg');Fz('bm',window.BAIE.FUS,7,3,0,2);
  // fils
- const e1=[[-52,99,77],[-16,100,88],[26,105,78],cp],e2=[cp,[40,102,70],[36,106,90],[40,108,106],[60,104,122],[69,88,136],[70,56,148],[x-1.2,43.6+dY,z-3]];add('fil','','dark',B.tube(e1,.4,40));add('fil','','red',B.tube(e2,.4,90));
+ const e1=[[-52,99,74.6],[-16,100,88],[26,105,78],cp],e2=[cp,[40,102,70],[36,106,90],[40,108,106],[60,104,122],[69,88,136],[70,56,148],[x-1.2,43.6+dY,z-3]];add('fil','','dark',B.tube(e1,.4,40));add('fil','','red',B.tube(e2,.4,90));
  flow('e1',e1,.75,0xffc21a,0xffc21a,6);flow('e2',e2,.75,0xffc21a,0xffb27a,7);flow('m',[[x+1.2,43.6+dY,z-3],[86,48,158],[90,53,160],ms],.7,0x9fd0e6,0x9fd0e6,4);flow('w0',h0,1,0x43a6ff,0x43a6ff,6);flow('w1',h1,.9,0x43a6ff,0x7fc8ff,6);hd.forEach((q,i)=>flow('d'+i,q,.8,0x7fc8ff,0x9fdcff,5));
  lamp('p',[x,53+dY,z+3],0xffc21a,16);lamp('f',CAB.at(3,2.6),0xffa020,12);lamp('g',[-65,106,124],0xffa020,12);lamp('m',ms,0x9fd0e6,14);lamp('q',[x,48+dY,z+3],0xffc21a,12);lamp('c',[20,110,56],0xffc21a,14);
  // phare gauche, pare-brise, essuie-glaces : formes de la carrosserie
- const g=(m,a,b)=>add('pha','',m,B.grid((u,v)=>f.nose((a+(b-a)*v),72.6+17.8*u,.4),8,16));g('lamp',21.5,47);g('amb',47.8,60.4);add('pha','','chr',B.lat([[1,0],[4,1.4],[6.6,4],[7.4,7]],'z',52,81,186));
- for(const a of f.peau(B))if(a[0]=='pb')add('pb','',a[2],a[3]);
- for(const[X,k]of[[window.BAIE.PIV[0],'e1'],[window.BAIE.PIV[1],'e2']]){const pv=[X,125,137];add('ess',k,'dark',B.tube([[X,125,137],[X-18,130,132.5],[X-42,137.5,125.5]],.55,18),pv);add('ess',k,'rub',B.tube([[X-16,131.6,131],[X-34,136.6,126.6],[X-54,143,120.6]],.42,18),pv)}
+ for(const[m,g]of f.optique(B,1))add('pha','',m,g);
+ for(const a of f.peau(B,2))if(a[0]=='pb')add('pb','',a[2],a[3]);
+ f.balais().forEach((b,i)=>b.g(B).forEach(([m,g])=>add('ess',i?'e2':'e1',m,g,b.p)));
 },
 pose(st,api,dt){const v=st.view,a=st.amt;DY=v=='pomp'?REEL.ez(a)*13:0;const on=v=='jet'&&a>.15,t=st.t;
  api.i('lv').forEach(o=>o.rotation.y=on?-.12:0);const n=v=='niv'?.05+a*.95:v=='pan'&&/vide tout seul/.test(PAN[st.li].n)?.12:.7;api.i('ni').forEach(o=>o.scale.y=n);

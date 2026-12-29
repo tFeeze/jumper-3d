@@ -23,7 +23,7 @@ const PAN=[
 const W={
 tout:{n:'Vue d’ensemble',p:null,not:['fum'],g:1,re:1,see:{eng:.6},l:['man','flx','cat','s1','s2','lp'],s:'cat',t:'La ligne, du moteur à la sortie',x:()=>av()?'Collecteur, descente, catalyseur, deux silencieux.':'Collecteur, descente, tuyau simple, deux silencieux. Beaucoup de Jumper 2.5 D de cette époque n’ont pas de catalyseur dans les catalogues. Chez toi, elle sort à gauche, devant la roue arrière.',src:'ph2 ec1 ec2',cam:()=>[[0,40,(150+VAN.F.ZT)/2],[.95,.42,.3],VAN.F.L*1.4]},
 gaz:{n:'Trajet des gaz',p:null,not:['fum','shd'],re:1,see:{eng:.12,man:.5,flx:.45,cat:.45,s1:.42,s2:.42,tub:.45},l:['man','cat','s1','s2'],s:'s1',t:'Ils refroidissent et se calment',x:'Rouge : très chaud. Jaune puis gris : les gaz refroidissent et perdent leur bruit dans les pots. Intérieur des pots non documenté : seul le passage est montré.',src:'',cam:()=>[[-20,40,(150+VAN.F.ZT)/2],[-1,.5,.2],VAN.F.L*1.05]},
-fume:{n:'Lire la fumée',p:['s2','tub','fum','lp'],g:1,back:1,re:1,l:[],s:'fum',list:PAN.slice(0,3),lt:'Quelle couleur ?',cam:()=>[[120,50,VAN.F.ZR+44],[1,.24,.42],330]},
+fume:{n:'Lire la fumée',p:['man','flx','cat','s1','s2','tub','fum','lp'],g:1,back:1,re:1,l:[],s:'fum',list:PAN.slice(0,3),lt:'Quelle couleur ?',cam:()=>[[120,50,VAN.F.ZR+44],[1,.24,.42],330]},
 pan:{n:'Pannes',p:null,not:['fum'],g:1,re:1,see:{eng:.4},l:[],list:PAN.slice(3),lt:'Que remarques-tu ?',s:'s2',cam:()=>[[-20,40,(150+VAN.F.ZT)/2],[-.95,.38,.35],VAN.F.L*1.6]},
 dem:{n:'Démonter',p:null,not:['fum'],g:1,re:1,see:{eng:.6},l:['s2','s1'],s:'s2',t:'',x:'',cam:()=>[[-20,40,(150+VAN.F.ZT)/2],[-.95,.35,.3],VAN.F.L*1.6]}};
 const S=[
@@ -43,7 +43,7 @@ build({T,v3,add,raw,B,RL,flow,e,engine,PI,F:f}){engine('eng');const{ZR,ZT}=f;
  const pot=(p,a,b,X,Y,r,sx)=>{const L=a-b;add(p,'','sump',B.lat([[2.7,-2],[2.8,0],[r-.6,.6],[r,1.4],[r,L-1.4],[r-.6,L-.6],[2.8,L],[2.7,L+2]],'z').scale(sx,.78,1).translate(X,Y,b));for(const z of[b+1.2,a-1.2])add(p,'','steel',B.ring(r,.35,'z').scale(sx,.78,1).translate(X,Y,z))};
  add('tub','','exh',B.tube([[x,y,z2],[x,y,z3]],2.5,30));pot('s1',z3,z4,x,y,9.4,1.25);const t2=[[x,y,z4],[x,y,z5]];add('tub','','exh',B.tube(t2,2.5,20));pot('s2',z5,z6,x,y,10,1.35);const t3=[[x,y,z6],[x+3,y-.5,ZR+72],[x+22,y-2,ZR+64],[40,y-4,ZR+61],[78,y-5,ZR+60],[98,y-5.5,ZR+57]];add('s2','','exh',B.tube(t3,2.5,60));
  for(const z of[z1,z2,z3,z4,z5])add('clp','','steel',B.cyl(3.5,2.2,'z',x,y,z)),add('clp','','bolt',B.box(1.4,3,1.6,x,y-4.4,z,.3));
- for(const z of[74,z3-4,z4+4,z5-4,z6+4])for(const s of[-1,1]){add('lp','','rub',B.ring(2.2,.7,'z',x+s*10,y+9,z));add('lp','','steel',B.tube([[x+s*10,y+11,z],[x+s*10,y+16,z]],.4,6))}add('lp','','rub',B.ring(2.2,.7,'x',70,y+3,ZR+60));add('lp','','steel',B.tube([[70,y+5,ZR+60],[70,y+15,ZR+60]],.4,6));
+ for(const z of[74,z3-4,z4+4,z5-4,z6+4])for(const s of[-1,1]){add('lp','','rub',B.ring(2.2,.7,'z',x+s*10,y+9,z));add('lp','','steel',B.tube([[x+s*10,y+11,z],[x+s*10,y+16,z]],.4,6));add('lp','','pnt',B.box(5,.8,4,x+s*10,y+16.2,z,.2))}add('lp','','rub',B.ring(2.2,.7,'x',70,y+3,ZR+60));add('lp','','steel',B.tube([[70,y+5,ZR+60],[70,y+16,ZR+60]],.4,6));add('lp','','pnt',B.box(5,.8,4,70,y+16.2,ZR+60,.2));
  add('shd','','alup',B.grid((u,v)=>{const a=(v-.5)*2.2;return[x+16*Math.sin(a),y+4+11*Math.cos(a),z1+4-(z1-z2+8)*u]},12,20));
  const all=[e(-14,31,-11),e(-4,29,-13.6),...d,[x,y,z2],[x,y,z3],...t2,...t3];flow('g',all,1.9,0xff4a22,0xb8c4c8,9);
  // fumée : nuage de points
