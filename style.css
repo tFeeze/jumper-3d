@@ -83,3 +83,4 @@ ol{padding-left:22px;margin:0}
 .lb:not([style]){visibility:hidden}
 @media(min-width:1100px) and (max-height:940px){.side a{min-height:34px}.side a.first{min-height:38px;margin-bottom:8px}.side h2{margin:8px 12px 0}.side{padding-top:12px}}
 @media(min-width:1100px){.sys .syb,.opt .syb{gap:4px}.sys .syb button,.opt .syb button{min-height:32px;font-size:13px;padding:0 9px}.opt:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 18px}.opt .syb span{min-width:0}}
+.fo{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.fo dt{font-weight:600}.fo dd{margin:0}

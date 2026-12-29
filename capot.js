@@ -14,7 +14,7 @@ mc:['Bocal de frein','La réserve de liquide de frein.','Bouchon bleu, contre la
 srv:['Servofrein','Il multiplie la force de ton pied.','Gros disque derrière le bocal de frein, en partie caché.',4,'ph'],
 gai:['Gaines d’air','Elles amènent l’air du dehors jusqu’au moteur.','Gros tuyaux annelés, à gauche. Plie-les : une fente entre deux anneaux laisse entrer la poussière.',4,'ph'],
 faa:['Filtre à air','Il retient la poussière.','Cylindre noir à attaches métalliques, entre le moteur et l’aile gauche.',4,'ph'],
-res:['Bocal de lave-glace, probable','L’eau savonneuse du pare-brise.','Grand bac gris-blanc à bouchon noir, dans l’angle gauche. À confirmer : ouvre le bouchon.',1,'ph lpo'],
+res:['Bocal de lave-glace, probable','L’eau savonneuse du pare-brise.','Grand bac gris-blanc à face plate, dans l’angle gauche, caché en partie par la gaine d’air. Gros bouchon noir en haut, contre l’aile. À confirmer : ouvre le bouchon.',4,'ph lpo'],
 gri:['Grille d’auvent','L’air de la cabine entre par là. L’eau de pluie aussi, puis elle s’évacue.','Plastique noir sous le pare-brise. Les feuilles mortes bouchent les évacuations : l’eau finit dans la cabine.',4,'ph'],
 gic:['Gicleurs, probables','Ils arrosent le pare-brise.','Deux bosses à fente sur la grille. À confirmer en tirant le levier.',1,'ph'],
 ess:['Moteur d’essuie-glace','Il fait aller et venir les deux bras.','Cylindre noir accroché sous la grille.',4,'ph'],
@@ -28,7 +28,7 @@ const NIV=[
 {n:'Liquide de frein',t:'Brun : il a vieilli',x:'Un liquide neuf est presque transparent, jaune pâle. Le tien est foncé : fais-le remplacer. Un niveau bas veut dire plaquettes usées ou fuite.',src:'ph',p:['mc','srv'],w:'Ne te contente pas de compléter : cherche d’abord pourquoi il a baissé.',cam:[[44,102,126],[.35,.7,1],105]},
 {n:'Huile de direction',t:'Se lit à travers le pot',x:'Compare avec les repères du pot. Quelqu’un tourne le volant, moteur en marche : pas de grognement, pas de mousse.',src:'ph',p:['bod'],w:'Garde manches et cheveux loin des courroies quand le moteur tourne.',cam:[[-20,90,168],[-.2,.7,1],105]},
 {n:'Huile moteur',t:'La jauge, à froid',x:'Fourgon à plat, moteur arrêté depuis dix minutes. Tire la jauge, essuie, remets, retire. Je ne la vois pas sur tes photos : montre-la-moi et je la place.',src:'',p:['hui','eng'],w:'Sous le bouchon, une pâte beige peut annoncer de l’eau dans l’huile.',cam:[[-26,98,142],[-.2,.8,1],120]},
-{n:'Lave-glace',t:'Le grand bac de gauche',x:'Ouvre le bouchon noir : une odeur de savon ou d’alcool confirme. Sinon, dis-le-moi, je corrigerai le schéma.',src:'ph lpo',p:['res'],w:'Ne verse rien avant d’être sûr du bon réservoir.',cam:[[78,92,154],[-.4,.6,1],130]}];
+{n:'Lave-glace',t:'Le grand bac de gauche',x:'Ouvre le bouchon noir : une odeur de savon ou d’alcool confirme. Sinon, dis-le-moi, je corrigerai le schéma.',src:'ph lpo',p:['res'],w:'Ne verse rien avant d’être sûr du bon réservoir.',cam:[[78,96,144],[-.3,.8,1],130]}];
 const SUR=[
 {n:'1. Distribution : 249 927 km',t:'Une bonne nouvelle, à prouver',x:'La marque dit : kit changé le 12/01/2022, à 249 927 km. Le compteur affiche 275 879 km : il a donc 25 952 km. Mais une source fixe la limite à 120 000 km ou 5 ans : les 5 ans tombent le 12 janvier 2027. Demande la facture, et si la pompe à eau a été changée avec.',src:'ph ph2 int',p:['cai'],w:'Une inscription n’est pas une facture. Si cette courroie casse, le moteur peut être détruit.',a:[-24,103,160],cam:[[-8,100,150],[.05,.7,1],110]},
 {n:'2. Dépôt noir et gras aux injecteurs',t:'Ça suinte, ou ça a suinté',x:'Gazole ou huile : la photo ne le dit pas. Fais nettoyer, roule 50 km, regarde. Encore mouillé : fuite active.',src:'ph',p:['inj'],w:'Ne passe pas la main près d’un tuyau de gazole moteur tournant : le jet traverse la peau.',a:[-10,84,156],cam:[[-14,82,152],[-.1,.5,1],100]},
@@ -55,7 +55,7 @@ const S=[
 ['Vase d’expansion',['cap','exp'],'Vidange d’abord, puis débranche le capteur et les durites.','Liquide toxique, et brûlant si le moteur est chaud.','pur',[[-12,124,136],[0,.7,1],215]]];
 const F={bat:[-30,40,6],gai:[34,36,26],faa:[36,30,10],cai:[0,40,22],cap:[0,46,0],exp:[0,38,0]};
 const COL={eng:0x8fa6ad,hui:0xf0b429,cai:0xffc21a,inj:0xffb02e,pmp:0x5fb878,bat:0xff5a45,exp:0x43a6ff,cap:0x9fd0ff,bod:0xb7e08a,mc:0xff8a3a,srv:0x7a8f96,gai:0x8fd6c4,faa:0x4fc47f,res:0x5fd0ff,gri:0x59666c,gic:0xffb02e,ess:0xd99ae0,tra:0xdccfb6,clo:0x9aa7ab,bou:0xff2f6f,pha:0xffe9a8,sta:0xd98a5a};
-VUE({id:'k',P,W,S,U:SRC,COL,F,AN:{bat:[-66,96,152],sta:[16,42,154],exp:[-22,113,134],bod:[-21,97,167],cai:[8,106,152],hui:[-31,100,144],mc:[44,108,130],faa:[54,102,142],gai:[52,100,178],res:[86,96,154],gri:[-20,126,120],inj:[-12,86,156]},
+VUE({id:'k',P,W,S,U:SRC,COL,F,AN:{bat:[-66,96,152],sta:[16,42,154],exp:[-22,113,134],bod:[-21,97,167],cai:[8,106,152],hui:[-31,100,144],mc:[44,108,130],faa:[54,102,142],gai:[52,100,178],res:[82,94,143],gri:[-20,126,120],inj:[-12,86,156]},
 build({T,v3,add,raw,B,RL,flow,lamp,engine,mix,PI,F:f}){const BA=window.BAIE;engine('eng');
  add('hui','','plast',B.cyl(4,2.6,'y',-32,97.4,146));add('hui','','plast',B.box(6,1.4,1.2,-32,99.2,146,.3));add('hui','','plast',B.cyl(2.6,5,'y',-32,94,146));
  BA.batterie(add,B);{const n=BA.NB,p=BA.PB;add('bat','','gris',B.tube([n,[-62,92,176],[-72,76,175],[-81,66,166]],.7,40));add('bat','','brass',B.cyl(1.5,.5,'y',-81,66,166));add('bat','','red',B.tube([p,[-50,94,141],[-44,72,158],[-24,50,170],[0,46,164],[9,50,155]],.9,60));const sd=[16,42,154];add('sta','','iron',B.cyl(4.4,17,'x',sd[0]-4,...sd.slice(1)));add('sta','','alu',B.cyl(4.8,5,'x',sd[0]+6.6,...sd.slice(1),3.6));add('sta','','steel',B.cyl(2.6,10,'x',sd[0]-1,sd[1]+7,sd[2]+1));add('sta','','bolt',B.cyl(.7,2,'x',sd[0]-7,sd[1]+8,sd[2]+1));add('sta','','steel',B.cyl(2,2.4,'x',sd[0]+10,...sd.slice(1)));}BA.vase(add,B,'exp','cap','exp');add('cap','','red',B.tube(BA.VT,1.1,40));BA.filtre(add,B,'faa');BA.gaine(add,B,'gai');BA.cache(add,B,'cai');BA.direc(add,B,'bod');BA.moteurEssuie(add,B,'ess');
@@ -66,7 +66,7 @@ build({T,v3,add,raw,B,RL,flow,lamp,engine,mix,PI,F:f}){const BA=window.BAIE;engi
  // freins
  add('srv','','pnt',B.lat([[0,-6],[10,-5.4],[12,-3],[12.4,0],[12,3],[8,5.4],[3,6],[0,6]],'z',44,92,110));add('srv','','steel',B.ring(12.4,.5,'z',44,92,110));add('mc','','alu',B.cyl(2.4,16,'z',44,92,124));BA.bocalFrein(add,B,'mc');
  // bocal de lave-glace probable
- add('res','','cer',B.box(18,28,16,80,78,154,3.4));add('res','','cer',B.tube([[78,91,154],[76,98,154],[75,103,154]],2.8,16));add('res','','plast',B.cyl(3.8,2.6,'y',75,105,154));add('res','','plast',B.box(7,.8,1.4,75,106.6,154,.3));
+ BA.bocal(add,B,'res');
  // pompe d'injection, quatre tuyaux, porte-injecteurs
  const[x,y,z]=[-28,66,154];add('pmp','','alu',B.box(13,11,9,x,y,z,1.6));add('pmp','','brow',B.box(6,8,8,x+9,y-2,z,1.2));add('pmp','','alu',B.cyl(5,2,'x',x-7.4,y,z));for(let i=0;i<4;i++)add('pmp','','steel',B.cyl(.8,1.6,'z',x+1+i*2,y+3,z+5));
  [-31.3,-21.1,-10.9,-.7].forEach((X,i)=>{add('inj','','steel',B.cyl(1.3,6,'z',X,82,149));add('inj','','brass',B.cyl(1,2,'z',X,82,153));add('inj','','line',B.tube([[x+1+i*2,y+3,z+6],[x+2+i*3,y+8,z+8],[X-1,78,z+4],[X,82,154]],.42,40))});
